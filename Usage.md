@@ -1,7 +1,7 @@
 ## Streaming video ##
 
 This example demonstrates how to use the `llpyspin.streaming.VideoStream` class to create a video stream for a single camera.
-```python
+```
 >>> from llpyspin import streaming                                                    
 >>> device = 0                                                                        
 >>> cap = streaming.VideoStream(device)                                               
@@ -13,7 +13,7 @@ INFO : setting the ROI parameters to (0, 0, 1080, 1440).
 ```
 
 The VideoStream class operates almost exactly like OpenCV's [VideoCapture](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) class.
-```Python
+```
 >>> cap.isOpened()                                                                    
 True
 >>> ret,im = cap.read()                                                         
