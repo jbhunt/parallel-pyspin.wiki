@@ -84,20 +84,59 @@ A secondary camera is created exactly like a primary camera.
 >>> cam2 = secondary.SecondaryCamera(device)                                                   
 INFO : creating secondary camera
 ```
-cThe only difference between the two classes is that the secondary camera lacks the `trigger` method.
+The only difference between the two classes is that the secondary camera lacks the `trigger` method.
 ```
+>>> hasattr(cam1,'trigger')
+True
 >>> hasattr(cam2,'trigger')
 False
 ```
 
 If you wish to use a secondary camera in conjunction with a primary camera, you MUST prime the secondary camera before you trigger the primary camera.
 ```
->>> cam1.prime(filename)
+>>> filename1 = '<example filename>.avi'
+>>> cam1.prime(filename1)
 INFO : priming primary camera
->>> filename2 = <another filename>.avi
+>>> filename2 = '<another filename>.avi'
 >>> cam2.prime(filename2)
 INFO : priming secondary camera
 >>> cam1.trigger() # initiates acquisition for both cameras
 ```
 
 ## Modifying acquisition properties ##
+All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are Python Descriptors which implement getters and setters.
+```
+>>> cam1.framerate
+30
+>>> cam1.framerate = 60
+INFO : setting framerate to 60 fps
+```
+
+Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of possible values the camera supports, the operation will fail
+```
+>>> cam1.framerate = 1000000
+INFO : failed to set framerate to 1000000 fps
+>>> cam1.framerate # the property remains unchanged
+60
+```
+
+If the camera is actively acquiring video, trying to set a property to a new value will raise a `PropertyValueError`.
+```
+>>> cam1.locked # this attribute monitors a process-safe semaphore which is acquired during video acquisition
+True
+>>> cam1.framerate = 10
+<traceback>
+PropertyValueError : the acquisition lock is engaged
+```
+
+Stopping video acquisition releases the video acquisition lock.
+```
+>>> cam1.stop()
+INFO : stopping video acquisition
+>>> cam1.locked
+False
+>>> cam1.framerate = 10
+INFO : setting framerate to 10 fps
+```
+
+The camera and video stream objects posses four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`. `framerate` is the acquisition framerate in frames per second. `exposure` is the camera's sensor exposure time in micro seconds. `binsize` is the size of the bin for binning in pixels. `roi` is a tuple which contains the parameters for cropping the video online (i.e., during acquisition). The order of parameters is <y offset>, <x offset>, <height>, and <width>. Increasing the binsize and using a small ROI will increase the maximum framerate you can acheive.
