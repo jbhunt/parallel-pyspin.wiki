@@ -29,6 +29,7 @@ As with OpenCV's VideoCapture class be sure to release the stream when you're do
 ```
 >>> cap.release()                                                                     
 INFO : Releasing the video stream.
+```
 
 ## Recording video ##
 
