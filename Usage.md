@@ -25,6 +25,11 @@ array([[2, 2, 1, ..., 1, 1, 1],
        [1, 1, 1, ..., 1, 1, 1]], dtype=uint8)
 ```
 
+As with OpenCV's VideoCapture class be sure to release the stream when you're done.
+```
+>>> cap.release()                                                                     
+INFO : Releasing the video stream.
+
 ## Recording video ##
 
 ### Creating an instance of a primary camera ###
