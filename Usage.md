@@ -104,7 +104,7 @@ INFO : priming secondary camera
 ```
 
 ## Modifying acquisition properties ##
-All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, amd `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are Python Descriptors which implement getters and setters.
+All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, amd `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
 ```
 >>> cam1.framerate
 30
@@ -122,7 +122,7 @@ INFO : failed to set framerate to 1000000 fps
 
 If the camera is actively acquiring video, trying to set a property to a new value will raise a `PropertyValueError`.
 ```
->>> cam1.locked # this attribute monitors a process-safe semaphore which is acquired during video acquisition
+>>> cam1.locked # this attribute monitors a process-safe lock which is acquired during video acquisition
 True
 >>> cam1.framerate = 10
 <traceback>
@@ -139,4 +139,4 @@ False
 INFO : setting framerate to 10 fps
 ```
 
-The camera and video stream objects posses four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`. `framerate` is the acquisition framerate in frames per second. `exposure` is the camera's sensor exposure time in micro seconds. `binsize` is the size of the bin for binning in pixels. `roi` is a tuple which contains the parameters for cropping the video online (i.e., during acquisition). The order of parameters is <y offset>, <x offset>, <height>, and <width>. Increasing the binsize and using a small ROI will increase the maximum framerate you can acheive.
+The camera and video stream objects posses four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`. `framerate` is the acquisition framerate in frames per second. `exposure` is the camera's sensor exposure time in micro seconds. `binsize` is the size of the bin for binning in pixels. `roi` is a tuple which contains the parameters for cropping the video online (i.e., during acquisition). The order of parameters is <y offset>, <x offset>, <height>, and <width>. Increasing the binsize and using a small ROI will increase the maximum framerate you can achieve.
