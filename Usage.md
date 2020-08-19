@@ -1,6 +1,6 @@
 ## Streaming video ##
 
-This example demonstrates how to use the `llpyspin.streaming.VideoStream` class to create a video stream for a single camera.
+This example demonstrates how to use the `llpyspin.streaming.VideoStream` class to create a video stream.
 ```
 >>> from llpyspin import streaming                                                    
 >>> device = 0                                                                        
