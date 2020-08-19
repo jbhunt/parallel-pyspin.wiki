@@ -35,7 +35,7 @@ INFO : Releasing the video stream.
 The `llpyspin.primary.PrimaryCamera` and `llpyspin.secondary.SecondaryCamera` classes are provided for capturing video recordings (as opposed to streaming video).
 
 ### Creating an instance of a primary camera ###
-Instead of passing a device index to the constructor, you must provide the camera's serial number (as a string). This is necessary for distinguishing the primary camera from a secondary camera.
+Instead of passing a device index to the constructor, you must provide the camera's serial number (as a string).
 ```
 >>> from llpyspin import primary
 >>> device = str(12345678)
@@ -43,7 +43,7 @@ Instead of passing a device index to the constructor, you must provide the camer
 INFO : creating primary camera
 ```
 
-In contrast to a video stream which is either open or closed, a camera can be prepared for video recording or not. This object state is monitored by the `primed` attribute.
+In contrast to a video stream which is either open or closed, a camera is either prepared for video recording or not. This state is monitored by the `primed` attribute.
 ```
 >>> cam1.primed                                                                       
 False
@@ -68,8 +68,36 @@ To take stop acquisition call the `stop` method.
 INFO : stopping video acquisition
 ```
 
-One last note : If you need to abort acquisition before you trigger the camera, just call the `stop` method.
+One final note : if you need to abort acquisition before you trigger the camera, just call the `stop` method.
+```
+>>> cam1.prime(filename)
+INFO : priming primary camera
+>>> cam1.stop()
+INFO : stopping video acquisition
+```
 
 ### Adding one or more secondary camera(s) ###
+A secondary camera is created exactly like a primary camera.
+```
+>>> from llpyspin import secondary
+>>> device = str(87654321)
+>>> cam2 = secondary.SecondaryCamera(device)                                                   
+INFO : creating secondary camera
+```
+cThe only difference between the two classes is that the secondary camera lacks the `trigger` method.
+```
+>>> hasattr(cam2,'trigger')
+False
+```
+
+If you wish to use a secondary camera in conjunction with a primary camera, you MUST prime the secondary camera before you trigger the primary camera.
+```
+>>> cam1.prime(filename)
+INFO : priming primary camera
+>>> filename2 = <another filename>.avi
+>>> cam2.prime(filename2)
+INFO : priming secondary camera
+>>> cam1.trigger() # initiates acquisition for both cameras
+```
 
 ## Modifying acquisition properties ##
