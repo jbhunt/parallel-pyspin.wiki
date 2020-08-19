@@ -32,8 +32,43 @@ INFO : Releasing the video stream.
 ```
 
 ## Recording video ##
+The `llpyspin.primary.PrimaryCamera` and `llpyspin.secondary.SecondaryCamera` classes are provided for capturing video recordings (as opposed to streaming video).
 
 ### Creating an instance of a primary camera ###
+Instead of passing a device index to the constructor, you must provide the camera's serial number (as a string). This is necessary for distinguishing the primary camera from a secondary camera.
+```
+>>> from llpyspin import primary
+>>> device = str(12345678)
+>>> cam1 = primary.PrimaryCamera(device)                                                   
+INFO : creating primary camera
+```
+
+In contrast to a video stream which is either open or closed, a camera can be prepared for video recording or not. This object state is monitored by the `primed` attribute.
+```
+>>> cam1.primed                                                                       
+False
+```
+
+To primed the camera you call the `prime` method which requires a filename as the first positional argument.
+```
+>>> filename = '<filename>.avi'
+>>> cam1.prime(filename)
+INFO : priming primary camera
+```
+
+The camera is now ready for video acquisition. To start the recording call the `trigger` method.
+```
+>>> cam1.trigger()
+INFO : triggering primary camera
+```
+
+To take stop acquisition call the `stop` method.
+```
+>>> cam1.stop()                                                                       
+INFO : stopping video acquisition
+```
+
+One last note : If you need to abort acquisition before you trigger the camera, just call the `stop` method.
 
 ### Adding one or more secondary camera(s) ###
 
