@@ -104,7 +104,7 @@ INFO : priming secondary camera
 ```
 
 ## Modifying acquisition properties ##
-All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are Python Descriptors which implement getters and setters.
+All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, amd `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are Python Descriptors which implement getters and setters.
 ```
 >>> cam1.framerate
 30
@@ -112,7 +112,7 @@ All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.Prima
 INFO : setting framerate to 60 fps
 ```
 
-Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of possible values the camera supports, the operation will fail
+Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of values the camera supports, the operation will fail
 ```
 >>> cam1.framerate = 1000000
 INFO : failed to set framerate to 1000000 fps
