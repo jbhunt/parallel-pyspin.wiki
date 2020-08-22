@@ -108,7 +108,7 @@ Acquisition properties are somewhat intelligent. If the value you are attempting
 ```
 >>> cam1.framerate = 1000000
 INFO : failed to set framerate to 1000000 fps
->>> cam1.framerate # the property vale remains unchanged
+>>> cam1.framerate # the property's value remains unchanged
 60
 ```
 
