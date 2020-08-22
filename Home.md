@@ -8,7 +8,7 @@ This package provides another layer of abstraction on top of [PySpin](https://ww
 Camera operation is parallelized with the multiprocessing package. Each camera runs on a child process which is forked from the main process. Child processes communicate with the main process via process-safe mechanisms like queues, locks, and shared-memory objects.
 
 ## Synchronization of acquisition for multiple cameras ##
-USB3 cameras can be configured for synchronous video acquisition using a trigger mechanism. FLIR has provided [instructions](https://www.flir.com/support-center/iis/machine-vision/application-note/configuring-synchronized-capture-with-multiple-cameras) for how to setup the between-camera connectivity required to implement the trigger. This package takes care of the software side of the trigger configuration.
+USB3 cameras can be configured for synchronous video acquisition using a trigger mechanism. FLIR has provided [instructions](https://www.flir.com/support-center/iis/machine-vision/application-note/configuring-synchronized-capture-with-multiple-cameras) for how to setup the between-camera connectivity required to implement the trigger. There's also a pdf of this documentation [here](https://github.com/jbhunt/parallel-pyspin/blob/master/documentation/configuring-synchronized-capture.pdf) in case that link ever breaks. This package takes care of the software side of the trigger configuration.
 
 ## Alternative packages ##
 There are several other packages that have similar capabilities and motives. Feel free to check them out and see if they are better suited for your needs:
