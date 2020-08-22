@@ -86,7 +86,7 @@ True
 False
 ```
 
-When primed, the secondary camera is inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera.
+When primed, the secondary camera remains inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera.
 ```
 >>> filename1 = '<example filename>.avi'
 >>> cam1.prime(filename1) # prime secondary camera BEFORE the primary camera
@@ -96,7 +96,7 @@ When primed, the secondary camera is inactive until triggered by the primary cam
 ```
 
 ## Modifying acquisition properties ##
-All of these classes that handle video acquisition posses modifiable acquisition properties (e.g., framerate). These properties are instances of [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
+All of the classes that handle video acquisition posses modifiable acquisition properties (e.g., framerate). These properties are instances of [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
 ```
 >>> cam1.framerate # calls the descriptor's __get__ method
 30
