@@ -4,15 +4,17 @@ This package provides another layer of abstraction on top of [PySpin](https://ww
 1. Parallel operation of cameras via the [multiprocessing](https://docs.python.org/2/library/multiprocessing.html) package.
 2. Encapsulation of the procedure for configuring multiple cameras for synchronous video acquisition.
 
+## Operation of multiple cameras in parallel ##
+Camera operation is parallelized with the multiprocessing package. Each camera runs on a child process which is forked from the main process. Child processes communicate with the main process via process-safe mechanisms like queues, locks, and shared-memory objects.
+
+## Synchronization of acquisition for multiple cameras ##
+USB3 cameras can be configured for synchronous video acquisition using a trigger mechanism. FLIR has provided [instructions](https://www.flir.com/support-center/iis/machine-vision/application-note/configuring-synchronized-capture-with-multiple-cameras) for how to setup the between-camera connectivity required to implement the trigger. This package takes care of the software side of the trigger configuration.
+
+## Alternative packages ##
 There are several other packages that have similar capabilities and motives. Feel free to check them out and see if they are better suited for your needs:
 
 1. [simple_pyspin](https://github.com/klecknerlab/simple_pyspin)
 2. [multi_pyspin](https://github.com/justinblaber/multi_pyspin)
 
-Finally, this package was developed using two [Blackfly S USB3](https://www.flir.com/products/blackfly-s-usb3/) cameras, but in theory it should work with any USB3 or GigE camera (i.e., any camera supported by the Spinnaker SDK).
-
-## Parallel camera operation ##
-Camera operation is parallelized with the multiprocessing package. Each camera runs on its own process which is dynamically spawned and joined with the main process as needed. The child processes make use of the PySpin package to interact with the camera, and they communicate with the main process via process-safe mechanisms like queues.
-
-## Primary and secondary camera synchronization ##
-TODO : Provide a description of camera synchronization.
+## FLIR USB3 cameras ###
+This package was developed using two [Blackfly S USB3](https://www.flir.com/products/blackfly-s-usb3/) cameras, but in theory it should work with any USB3 or GigE camera (i.e., any camera supported by the Spinnaker SDK).
