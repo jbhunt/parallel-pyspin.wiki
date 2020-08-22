@@ -1,14 +1,13 @@
 ## Streaming video ##
-
-This example demonstrates how to use the `llpyspin.streaming.VideoStream` class to create a video stream.
+The `llpyspin.streaming.VideoStream` class is provided for streaming video. The main difference between this class and the other classes (see below) is that only a single image is kept in the USB device buffer and this image is the most recently acquired image. The other camera classes do not discard images from the buffer until they are written to a video file. This example demonstrates how to create a video stream.
 ```
 >>> from llpyspin import streaming                                                    
 >>> device = 0                                                                        
 >>> cap = streaming.VideoStream(device)                                               
-INFO : Opening the video stream.
+INFO : opening the video stream
 ```
 
-The VideoStream class operates almost exactly like OpenCV's [VideoCapture](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) class.
+An instance of the VideoStream class possesses most if not all of the same methods as [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html). For example, if you'd like to grab an image from the video stream, you would call the object's `read` method which will return the result of the query and the image as a numpy array if the query is successful.
 ```
 >>> cap.isOpened()                                                                    
 True
