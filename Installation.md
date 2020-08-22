@@ -14,7 +14,7 @@ This package depends on the Spinnaker SDK and its Python wrapper - PySpin. You w
 You can follow the procedure for installation provided by FLIR. Take a look [here](https://www.flir.com/products/spinnaker-sdk). If you are using an operating system other than Ubuntu 18.04 this is the recommended approach.
 
 ### Method 2 ###
-Alternatively, if you are using Ubuntu 18.04 and Python 3.6+ I created a script that takes care of the installation for you. Follow these steps:
+Alternatively, if you are using Ubuntu 18.04 I created a script that takes care of the installation for you. Follow these steps:
 
 1. There's a folder which contains some libraries, a list of dependencies, the PySpin Wheel, and an installation script [here](https://github.com/jbhunt/parallel-pyspin/tree/master/spinnaker). To download this folder you can either clone the whole github repository: `git clone https://github.com/jbhunt/parallel-pyspin/` and navigate to this folder, or you can use subversion to download just this folder and its contents: `svn checkout https://github.com/jbhunt/parallel-pyspin/trunk/spinnaker`. If you don't already have subversion installed you can install it like this: `sudo apt-get install subversion`.
 
