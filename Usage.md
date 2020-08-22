@@ -96,7 +96,7 @@ When primed, the secondary camera remains inactive until triggered by the primar
 ```
 
 ## Modifying acquisition properties ##
-All of the classes that handle video acquisition posses modifiable acquisition properties (e.g., framerate). These properties are instances of [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
+All of the classes that handle video acquisition posses modifiable acquisition properties (e.g., framerate). These properties are instances of a [Python Descriptor](https://docs.python.org/3/howto/descriptor.html).
 ```
 >>> cam1.framerate # calls the descriptor's __get__ method
 30
