@@ -1,6 +1,6 @@
 ## Installing parallel-pyspin ##
 You can install version 0.2.dev3 of this package via pip. This version has been tested, but not exhaustively. If you use it and find a bug feel free to open an issue.
-1. `pip install parallel-pyspin==0.2.dev2`
+1. `pip install parallel-pyspin==0.2.dev3`
 
 You can also install the package from source by cloning the github repo and running the setup script.
 1. `git clone https://github.com/jbhunt/parallel-pyspin.git`
