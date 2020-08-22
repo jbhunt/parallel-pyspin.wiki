@@ -60,7 +60,7 @@ To prime the camera call the `prime` method. This method requires a filename for
 INFO : priming primary camera
 ```
 
-If this all goes well, the camera is now primed for video recording. To start the recording call the `trigger` method.
+If all goes well, the camera is now primed for video recording. To start the recording call the `trigger` method.
 ```
 >>> cam1.trigger()
 ```
