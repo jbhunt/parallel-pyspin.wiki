@@ -1,13 +1,13 @@
 ## Streaming video ##
-The `llpyspin.streaming.VideoStream` class is provided for streaming video. The main difference between this class and the other classes (see below) is that only a single image is kept in the USB device buffer and this image is the most recently acquired image. The other camera classes do not discard images from the buffer until they are written to a video file. This example demonstrates how to create a video stream.
+The `llpyspin.streaming.VideoStream` class is provided for streaming video. The main difference between this class and the other classes that handle video acquisition (see below) is that only a single image is kept in the USB device buffer and this image is the most recently acquired image. The other camera classes do not discard images from the buffer until they are written to a video file. This example demonstrates how to create a video stream.
 ```
 >>> from llpyspin import streaming                                                    
 >>> device = 0                                                                        
 >>> cap = streaming.VideoStream(device)                                               
-INFO : opening the video stream
+INFO : opening video stream
 ```
 
-An instance of the VideoStream class possesses most if not all of the same methods as [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html). For example, if you'd like to grab an image from the video stream, you would call the object's `read` method which will return the result of the query and the image as a numpy array if the query is successful.
+An instance of the `VideoStream` class possesses most if not all of the same methods as [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html). For example, if you'd like to grab an image from the stream, call the object's `read` method which will return the result of the query and the image as a numpy array if the query is successful.
 ```
 >>> cap.isOpened()                                                                    
 True
@@ -24,14 +24,19 @@ array([[2, 2, 1, ..., 1, 1, 1],
        [1, 1, 1, ..., 1, 1, 1]], dtype=uint8)
 ```
 
-As with OpenCV's VideoCapture class be sure to release the stream when you're done.
+As with an instance of OpenCV's VideoCapture class be sure to release the stream when you're done.
 ```
 >>> cap.release()                                                                     
-INFO : Releasing the video stream.
+INFO : releasing video stream
+```
+If you'd like to re-open the stream call the `open` method.
+```
+>>> cap.open()
+INFO : opening video stream
 ```
 
 ## Recording video ##
-The `llpyspin.primary.PrimaryCamera` and `llpyspin.secondary.SecondaryCamera` classes are provided for capturing video recordings (as opposed to streaming video).
+The `llpyspin.primary.PrimaryCamera` and `llpyspin.secondary.SecondaryCamera` classes are provided for creating video recordings (as opposed to streaming video).
 
 ### Creating an instance of a primary camera ###
 Instead of passing a device index to the constructor, you must provide the camera's serial number (as a string).
@@ -42,41 +47,31 @@ Instead of passing a device index to the constructor, you must provide the camer
 INFO : creating primary camera
 ```
 
-In contrast to a video stream which is either open or closed, a camera is either prepared for video recording or not. This state is monitored by the `primed` attribute.
+In contrast to a video stream which is either open or closed, a camera is either prepared (or primed) for video recording or not. This state is monitored by the `primed` attribute.
 ```
 >>> cam1.primed                                                                       
 False
 ```
 
-To primed the camera you call the `prime` method which requires a filename as the first positional argument.
+To prime the camera call the `prime` method. This method requires a filename for the video recording as the first positional argument. The filename must be a string and must be suffixed with '.avi' or a `ValueError` will be raised.
 ```
->>> filename = '<filename>.avi'
+>>> filename = '<example filename>.avi' # suffixed with .avi
 >>> cam1.prime(filename)
 INFO : priming primary camera
 ```
 
-The camera is now ready for video acquisition. To start the recording call the `trigger` method.
+If this all goes well, the camera is now primed for video recording. To start the recording call the `trigger` method.
 ```
 >>> cam1.trigger()
-INFO : triggering primary camera
 ```
 
-To take stop acquisition call the `stop` method.
+To take end the video recording call the `stop` method.
 ```
 >>> cam1.stop()                                                                       
-INFO : stopping video acquisition
-```
-
-One final note : if you need to abort acquisition before you trigger the camera, just call the `stop` method.
-```
->>> cam1.prime(filename)
-INFO : priming primary camera
->>> cam1.stop()
-INFO : stopping video acquisition
 ```
 
 ### Adding one or more secondary camera(s) ###
-A secondary camera is created exactly like a primary camera.
+The `SecondaryCamera` class is instantiated exactly like the `PrimaryCamera` class.
 ```
 >>> from llpyspin import secondary
 >>> device = str(87654321)
@@ -91,31 +86,29 @@ True
 False
 ```
 
-If you wish to use a secondary camera in conjunction with a primary camera, you MUST prime the secondary camera before you trigger the primary camera.
+When primed, the secondary camera is inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera.
 ```
 >>> filename1 = '<example filename>.avi'
->>> cam1.prime(filename1)
-INFO : priming primary camera
+>>> cam1.prime(filename1) # prime secondary camera BEFORE the primary camera
 >>> filename2 = '<another filename>.avi'
 >>> cam2.prime(filename2)
-INFO : priming secondary camera
 >>> cam1.trigger() # initiates acquisition for both cameras
 ```
 
 ## Modifying acquisition properties ##
-All of these classes - `llpyspin.streaming.VideoStream`, `llpyspin.primary.PrimaryCamera`, amd `llpyspin.secondary.SecondaryCamera` - posses modifiable acquisition properties (e.g., framerate). These properties are [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
+All of these classes that handle video acquisition posses modifiable acquisition properties (e.g., framerate). These properties are instances of [Python Descriptors](https://docs.python.org/3/howto/descriptor.html).
 ```
->>> cam1.framerate
+>>> cam1.framerate # calls the descriptor's __get__ method
 30
->>> cam1.framerate = 60
+>>> cam1.framerate = 60 # calls the descriptor's __set__ method
 INFO : setting framerate to 60 fps
 ```
 
-Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of values the camera supports, the operation will fail
+Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of values the camera supports, the operation will fail.
 ```
 >>> cam1.framerate = 1000000
 INFO : failed to set framerate to 1000000 fps
->>> cam1.framerate # the property remains unchanged
+>>> cam1.framerate # the property vale remains unchanged
 60
 ```
 
