@@ -131,4 +131,9 @@ False
 INFO : setting framerate to 10 fps
 ```
 
-There are four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`. `framerate` is the acquisition framerate in frames per second. `exposure` is the camera's sensor exposure time in micro seconds. `binsize` is the size of the bin for binning in pixels. `roi` is a tuple which contains the parameters for cropping the video online (i.e., during acquisition). The order of parameters is y-offset, x-offset, height, and width. Increasing the binsize and using a small ROI will increase the maximum framerate you can achieve.
+There are four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`.
+1. `framerate` is the acquisition framerate in frames per second.
+2. `exposure` is the camera's sensor exposure time in micro seconds.
+3. `binsize` is the size of the bin for binning in pixels.
+4. `roi` is a tuple which contains the parameters for cropping the video online (i.e., during acquisition). The order of parameters is y-offset, x-offset, height, and width.
+Increasing the binsize and using a small ROI will increase the maximum framerate you can achieve.
