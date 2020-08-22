@@ -16,5 +16,5 @@ There are several other packages that have similar capabilities and motives. Fee
 1. [simple_pyspin](https://github.com/klecknerlab/simple_pyspin)
 2. [multi_pyspin](https://github.com/justinblaber/multi_pyspin)
 
-## FLIR USB3 cameras ###
+## Supported cameras ###
 This package was developed using two [Blackfly S USB3](https://www.flir.com/products/blackfly-s-usb3/) cameras, but in theory it should work with any camera supported by the Spinnaker SDK that can be configured for synchronous acquisition.
