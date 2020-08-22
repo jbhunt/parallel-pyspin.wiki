@@ -65,7 +65,7 @@ If this all goes well, the camera is now primed for video recording. To start th
 >>> cam1.trigger()
 ```
 
-To take end the video recording call the `stop` method.
+To stop the video recording call the `stop` method.
 ```
 >>> cam1.stop()                                                                       
 ```
