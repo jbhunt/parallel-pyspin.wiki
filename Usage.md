@@ -62,7 +62,8 @@ INFO : setting framerate to 60 fps
 Acquisition properties are somewhat intelligent. If the value you are attempting to set is outside the range of values the camera supports, the operation will fail.
 ```
 >>> cam1.framerate = 1000000
-INFO : failed to set framerate to 1000000 fps
+<traceback>
+CameraError: Failed to set framerate
 >>> cam1.framerate # the property's value remains unchanged
 60
 ```
