@@ -41,7 +41,7 @@ True
 False
 ```
 
-When primed, the secondary camera remains inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera. The `prime` method requires the framerate of the video recording as the second positional argument. If using a primary camera, you can simply pass the primary camera's framerate as this argument. If you are only using secondary cameras and your trigger comes from an external generator, you will need to pass the frequency of this signal in cycles/second instead.
+When primed, the secondary camera remains inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera. The `prime` method requires the framerate of the video recording as the second positional argument. If you are using a primary camera to generate the sync signal (as in the examples above), you can simply pass the primary camera's framerate as this argument. If you are using an external signal generator to generate the sync signal, you will need to pass the frequency of this signal in cycles/second instead.
 ```
 >>> filename1 = '<example filename>.mp4'
 >>> cam1.prime(filename1) # prime secondary camera BEFORE the primary camera
