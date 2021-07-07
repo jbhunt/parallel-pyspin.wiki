@@ -73,7 +73,7 @@ If the camera is actively acquiring video, trying to set a property to a new val
 True
 >>> cam1.framerate = 10
 <traceback>
-PropertyValueError : the acquisition lock is engaged
+CameraError : The acquisition lock is engaged
 ```
 
 Stopping video acquisition releases the video acquisition lock.
