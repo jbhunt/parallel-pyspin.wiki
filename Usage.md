@@ -1,40 +1,3 @@
-## Streaming video ##
-The `llpyspin.streaming.VideoStream` class is provided for streaming video. The main difference between this class and the other classes that handle video acquisition (see below) is that only a single image is kept in the USB device buffer and this image is the most recently acquired image. The other camera classes do not discard images from the buffer until they are written to a video file. This example demonstrates how to create a video stream.
-```
->>> from llpyspin import streaming                                                    
->>> device = 0                                                                        
->>> cap = streaming.VideoStream(device)                                               
-INFO : opening video stream
-```
-
-An instance of the `VideoStream` class possesses most if not all of the same methods as [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html). For example, if you'd like to grab an image from the stream, call the object's `read` method which will return the result of the query and the image as a numpy array if the query is successful.
-```
->>> cap.isOpened()                                                                    
-True
->>> ret,im = cap.read()                                                         
->>> ret                                                                            
-True
->>> im                                                                             
-array([[2, 2, 1, ..., 1, 1, 1],
-       [2, 1, 2, ..., 1, 2, 1],
-       [2, 1, 1, ..., 1, 1, 1],
-       ...,
-       [2, 1, 2, ..., 1, 1, 1],
-       [1, 1, 1, ..., 1, 1, 1],
-       [1, 1, 1, ..., 1, 1, 1]], dtype=uint8)
-```
-
-As with an instance of OpenCV's VideoCapture class be sure to release the stream when you're done.
-```
->>> cap.release()                                                                     
-INFO : releasing video stream
-```
-If you'd like to re-open the stream call the `open` method.
-```
->>> cap.open()
-INFO : opening video stream
-```
-
 ## Recording video ##
 The `llpyspin.primary.PrimaryCamera` and `llpyspin.secondary.SecondaryCamera` classes are provided for creating video recordings (as opposed to streaming video).
 
@@ -44,20 +7,12 @@ Instead of passing a device index to the constructor, you must provide the camer
 >>> from llpyspin import primary
 >>> device = str(12345678)
 >>> cam1 = primary.PrimaryCamera(device)                                                   
-INFO : creating primary camera
 ```
 
-In contrast to a video stream which is either open or closed, a camera is either prepared (or primed) for video recording or not. This state is monitored by the `primed` attribute.
+To prime the camera call the `prime` method. This method requires a filename for the video recording as the first positional argument. The filename must be a string and must be suffixed with '.avi' or '.mp4' or a `ValueError` will be raised.
 ```
->>> cam1.primed                                                                       
-False
-```
-
-To prime the camera call the `prime` method. This method requires a filename for the video recording as the first positional argument. The filename must be a string and must be suffixed with '.avi' or a `ValueError` will be raised.
-```
->>> filename = '<example filename>.avi' # suffixed with .avi
+>>> filename = '<example filename>.mp4' # suffixed with .mp4
 >>> cam1.prime(filename)
-INFO : priming primary camera
 ```
 
 If all goes well, the camera is now primed for video recording. To start the recording call the `trigger` method.
@@ -65,9 +20,9 @@ If all goes well, the camera is now primed for video recording. To start the rec
 >>> cam1.trigger()
 ```
 
-To stop the video recording call the `stop` method.
+To stop the video recording call the `stop` method. The `stop` method returns a list of timestamps for each frame in the video (in milliseconds).
 ```
->>> cam1.stop()                                                                       
+>>> timestamps = cam1.stop()                                                                       
 ```
 
 ### Adding one or more secondary camera(s) ###
@@ -76,8 +31,8 @@ The `SecondaryCamera` class is instantiated exactly like the `PrimaryCamera` cla
 >>> from llpyspin import secondary
 >>> device = str(87654321)
 >>> cam2 = secondary.SecondaryCamera(device)                                                   
-INFO : creating secondary camera
 ```
+
 The only difference between the two classes is that the secondary camera lacks the `trigger` method.
 ```
 >>> hasattr(cam1,'trigger')
@@ -86,12 +41,12 @@ True
 False
 ```
 
-When primed, the secondary camera remains inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera.
+When primed, the secondary camera remains inactive until triggered by the primary camera. You MUST prime the secondary camera before you trigger the primary camera. The `prime` method requires the framerate of the video recording as the second positional argument. If using a primary camera, you can simply pass the primary camera's framerate as this argument. If you are only using secondary cameras and your trigger comes from an external generator, you will need to pass the frequency of this signal in cycles/second instead.
 ```
->>> filename1 = '<example filename>.avi'
+>>> filename1 = '<example filename>.mp4'
 >>> cam1.prime(filename1) # prime secondary camera BEFORE the primary camera
->>> filename2 = '<another filename>.avi'
->>> cam2.prime(filename2)
+>>> filename2 = '<another filename>.mp4'
+>>> cam2.prime(filename2, cam1.framerate)
 >>> cam1.trigger() # initiates acquisition for both cameras
 ```
 
@@ -123,12 +78,10 @@ PropertyValueError : the acquisition lock is engaged
 
 Stopping video acquisition releases the video acquisition lock.
 ```
->>> cam1.stop()
-INFO : stopping video acquisition
+>>> timestamps = cam1.stop()
 >>> cam1.locked
 False
 >>> cam1.framerate = 10
-INFO : setting framerate to 10 fps
 ```
 
 There are four acquisition properties : `framerate`, `exposure`, `binsize`, and `roi`.
