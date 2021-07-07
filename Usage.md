@@ -67,7 +67,7 @@ INFO : failed to set framerate to 1000000 fps
 60
 ```
 
-If the camera is actively acquiring video, trying to set a property to a new value will raise a `PropertyValueError`.
+If the camera is actively acquiring video, trying to set a property to a new value will raise a `llpyspin.processes.CameraError`.
 ```
 >>> cam1.locked # this attribute monitors a process-safe lock which is acquired during video acquisition
 True
