@@ -17,4 +17,4 @@ There are several other packages build on top of the Spinnaker SDK that have sim
 2. [multi_pyspin](https://github.com/justinblaber/multi_pyspin)
 
 ## Supported cameras ###
-This package will only work for [Blackfly S USB3](https://www.flir.com/products/blackfly-s-usb3/) cameras.
+This package will only work for [Blackfly S](https://www.flir.com/products/blackfly-s-usb3/) cameras.
