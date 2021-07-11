@@ -31,3 +31,8 @@ If you are using Windows, you'll need to install it yourself and verify that the
 3. Append `<path to install>\ffmpeg\bin` to the `PATH` environmental variable.
 
 [Here](https://www.wikihow.com/Install-FFmpeg-on-Windows) is also a simple tutorial on how to do this step-by-step.
+
+## Installing opencv-python ##
+You need to install the Python wrapper for OpenCV if you want to use OpenCV for the video writing backend. Similar to the FFmpeg video writing backend, the OpenCV backend is parallelized to offload the video writing operation to a separate process. To install this package:
+
+1. pip install opencv-python
