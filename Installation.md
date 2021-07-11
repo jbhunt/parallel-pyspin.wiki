@@ -18,3 +18,12 @@ Alternatively, if you are using Ubuntu 18.04 I created a script that takes care 
 2. Part of the installation procedure is increasing the memory limit for USB device buffers. By default Ubuntu caps USB device buffers at 16 MB ([source](https://www.flir.com/support-center/iis/machine-vision/application-note/understanding-usbfs-on-linux)). This can cause issues if you are operating a camera at a high resolution or framerate, or when using multiple cameras. To permanently modify the limit on USB device buffers use the `--increase-memory-limit` flag and specify the new buffer size with the `--memory-limit` argument. Make sure to run the script with root privileges: `sudo python -m ./spinnaker/install.py --increase-memory-limit --memory-limit 1200`. Just a heads up - this is going to modify a file that is necessary for booting Ubuntu with GRUB.
 
 This script takes care of steps 1-3 of the procedures for installation outlined in the Spinnaker [README](https://github.com/jbhunt/parallel-pyspin/blob/master/spinnaker/README) as well as the installation of the PySpin Wheel. There are additional steps that you might need to complete if you are using a GigE camera or if you'd like to use the SpinView GUI.
+
+### Installing FFmpeg (optional) ###
+FFmpeg is needed if you want to use it for the video writing backend. It comes pre-installed for most linux distros, but if you are using Windows, you'll need to install it yourself and verify that the installation was successful. This is the basic installation procedure:
+
+1. Download the zip file from their website [here](https://www.ffmpeg.org/download.html).
+2. Extract the zip file and move it to wherever you would like it to live. I recommend moving it to the root of the C:\ drive.
+3. Append <path to install>`ffmpeg\bin` to the `PATH` environmental variable.
+
+[Here](https://www.wikihow.com/Install-FFmpeg-on-Windows) is also a simple tutorial on how to do this step-by-step.
