@@ -19,8 +19,12 @@ Alternatively, if you are using Ubuntu 18.04 I created a script that takes care 
 
 This script takes care of steps 1-3 of the procedures for installation outlined in the Spinnaker [README](https://github.com/jbhunt/parallel-pyspin/blob/master/spinnaker/README) as well as the installation of the PySpin Wheel. There are additional steps that you might need to complete if you are using a GigE camera or if you'd like to use the SpinView GUI.
 
-### Installing FFmpeg (optional) ###
-FFmpeg is needed if you want to use it for the video writing backend. It comes pre-installed for most linux distros, but if you are using Windows, you'll need to install it yourself and verify that the installation was successful. This is the basic installation procedure:
+## Installing FFmpeg (optional) ##
+FFmpeg is needed if you want to use it for the video writing backend. This can help prevent dropping frames at high framerates because the FFmpeg video writing backend is parallelized; whereas, the Spinnaker SDK video writing backend is not. If you are using Ubuntu (Linux), you can simply install it with apt:
+
+1. sudo apt install ffmpeg
+
+If you are using Windows, you'll need to install it yourself and verify that the installation was successful. This is the basic installation procedure:
 
 1. Download the zip file from their website [here](https://www.ffmpeg.org/download.html).
 2. Extract the zip file and move it to wherever you would like it to live. I recommend moving it to the root of the C:\ drive.
