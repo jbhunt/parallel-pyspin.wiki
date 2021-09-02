@@ -1,9 +1,3 @@
-## Installing parallel-pyspin ##
-You can install the package by cloning the github repo and running the setup script.
-1. `git clone https://github.com/jbhunt/parallel-pyspin.git`
-2. `cd ./parallel-pyspin`
-3. `python -m setup.py install`
-
 ## Installing Spinnaker and PySpin ##
 This package depends on the Spinnaker SDK and its Python wrapper - PySpin. You will need to manually install this dependency (sorry, there's no way to automate it).
 
